@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SMN GROUP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --primary:#8CA9FF;
+  --accent:#AAC4F5;
+  --bg:#F9FAFB;
+  --card:#FFFFFF;
+  --text:#111827;
+  --muted:#4B5563;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.1);
+  --transition:all .35s ease;
+}
+
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#fff;
+  box-shadow:var(--shadow);
+  z-index:1000;
+}
+.nav{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:24px;
+  font-weight:700;
+  color:var(--primary);
+}
+.menu a{
+  margin-left:18px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+  position:relative;
+}
+.menu a:hover{color:var(--primary);}
+.menu a.btn{
+  padding:8px 22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+}
+
+/* ================= HERO ================= */
+.hero{
+  margin-top:90px;
+  padding:110px 20px;
+  background:linear-gradient(180deg,#EEF2FF,#fff);
+}
+.hero-box{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:60px;
+  align-items:center;
+}
+.hero h1{font-size:46px;}
+.hero p{margin:14px 0;color:var(--muted);}
+.hero img{
+  width:100%;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* ================= BUTTON ================= */
+.btn{
+  display:inline-block;
+  padding:12px 30px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#000000;
+  border-radius:26px;
+  text-decoration:none;
+  font-weight:600;
+  transition:var(--transition);
+}
+.btn:hover{
+    background-color: black;
+    color: white;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.btn.outline{
+ color: white;
+  background:#000000;
+  color:var(--primary);
+  border:2px solid var(--primary);
+}
+
+/* ================= SECTIONS ================= */
+section{padding:90px 20px;}
+.title{text-align:center;margin-bottom:50px;}
+.title h2{font-size:36px;}
+.title p{max-width:700px;margin:10px auto;color:var(--muted);}
+
+/* ================= STUDY NOTES ================= */
+.notes-tabs{text-align:center;margin-bottom:30px;}
+.notes-tabs .tab{
+  padding:10px 22px;
+  border:none;
+  border-radius:22px;
+  background:#EAF0FF;
+  margin:4px;
+  cursor:pointer;
+}
+.notes-tabs .tab.active,
+.notes-tabs .tab:hover{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+}
+
+.notes-group{
+  display:none;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.notes-group.active{display:flex;}
+
+.note-card{
+      width: 295px;
+  background:var(--card);
+  padding:26px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.note-card:hover{transform:translateY(-8px);}
+.tag{
+  display:inline-block;
+  margin-top:8px;
+  padding:5px 14px;
+  background:var(--accent);
+  border-radius:20px;
+  font-size:13px;
+}
+.actions{display:flex;gap:10px;margin-top:12px;}
+
+/* ================= BATCHES ================= */
+.batch-box{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.batch-card{
+  width:320px;
+  background:var(--card);
+  padding:30px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  position:relative;
+  transition:var(--transition);
+}
+.batch-card:hover{transform:translateY(-8px);}
+.ribbon{
+  position:absolute;
+  top:18px;
+  right:-10px;
+  background:var(--primary);
+  color:#fff;
+  padding:6px 16px;
+  border-radius:20px;
+}
+.price{font-size:26px;font-weight:700;margin:16px 0;}
+
+/* ================= TEAM ================= */
+.team{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.member{
+  background:var(--card);
+  padding:26px;
+  text-align:center;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+/* TEAM MEMBER HOVER EFFECT */
+.member{
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.member:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(140,169,255,.35);
+}
+
+/* IMAGE ZOOM ON HOVER */
+.member img{
+  transition: transform .4s ease;
+}
+
+.member:hover img{
+  transform: scale(1.08);
+}
+
+/* NAME COLOR CHANGE */
+.member h3{
+  transition: color .3s ease;
+}
+
+.member:hover h3{
+  color: #8CA9FF;
+}
+
+/* BADGE SOFT GLOW */
+.member .badge{
+  transition: background .3s ease, color .3s ease;
+}
+
+.member:hover .badge{
+  background:#8CA9FF;
+  color:#fff;
+}
+
+.member img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.badge{
+  margin-top:10px;
+  padding:6px 16px;
+  background:var(--accent);
+  border-radius:20px;
+  display:inline-block;
+}
+
+/* ================= NEWSLETTER ================= */
+.newsletter{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  color:#fff;
+  text-align:center;
+}
+.newsletter input{
+  padding:12px;
+  width:260px;
+  border:none;
+  border-radius:22px;
+  margin:14px 6px;
+}
+
+/* ================= CONTACT ================= */
+.contact{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+input,textarea{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid var(--accent);
+  margin-bottom:14px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:#0F172A;
+  color:#E5E7EB;
+  text-align:center;
+  padding:50px 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .hero-box,.contact{grid-template-columns:1fr;text-align:center;}
+  .menu{display:none;}
+}
+@media(max-width:600px){
+  .note-card,.batch-card{width:100%;}
+  .hero h1{font-size:32px;}
+}
+</style>
+
+<script>
+function showNotes(id){
+  document.querySelectorAll('.notes-group').forEach(g=>g.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</head>
+
+<body>
+    <header>
+  <div class="nav">
+    <div class="logo">SMN GROUP</div>
+    <div class="menu">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Courses</a>
+      <a href="#">Free Tests</a>
+      <a href="#" class="btn">Login</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <div>
+      <h1>Turning Dreams Into Achievements</h1>
+      <p>
+        <strong>SMN GROUP</strong> is committed to transforming aspirants into achievers through a structured online learning ecosystem. We provide complete preparation for UPSC, BPSC, UPPSC, MPPSC, JPSC and other State PSCs, along with CBSE, Bihar, UP and other Board exams.
+      </p>
+      <p>
+        Our courses also cover CLAT, CUET, NET, CTET, STET, Banking (IBPS, SBI, RBI),
+        Government recruitment exams and major Engineering & Medical entrances.
+      </p>
+      <p>
+        With premium study material, chapter-wise notes, focused practice sets,
+        structured test series and full mock tests, we ensure conceptual clarity,
+        disciplined preparation and success often in the first attempt.
+      </p>
+      <a href="#" class="btn">EXPLORE COURSES</a>
+    </div>
+    <img src="Gemini_Generated_Image_gb9ra2gb9ra2gb9r (1).png" alt="SMN Group">
+  </div>
+</section>
+<section id="notes">
+  <div class="title">
+    <h2>Study Notes</h2>
+    <p>Well-structured, exam-oriented notes prepared by expert faculty</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="notes-tabs">
+    <button class="tab active" onclick="showNotes('upsc')">UPSC</button>
+    <button class="tab" onclick="showNotes('state')">State PSC</button>
+    <button class="tab" onclick="showNotes('banking')">Banking</button>
+    <button class="tab" onclick="showNotes('teaching')">Teaching</button>
+    <button class="tab" onclick="showNotes('boards')">Boards</button>
+  </div>
+
+  <!-- Notes Container -->
+  <div class="notes-box">
+
+    <!-- UPSC -->
+    <div class="notes-group active" id="upsc">
+      <div class="note-card">
+        <h3>Polity</h3>
+        <p>Indian Constitution, Governance, Parliament & Judiciary</p>
+        <span class="tag">UPSC CSE</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>History</h3>
+        <p>Ancient, Medieval & Modern India with PYQs</p>
+        <span class="tag">UPSC CSE</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>Geography</h3>
+        <p>Physical, Indian & World Geography</p>
+        <span class="tag">UPSC CSE</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATE PSC -->
+    <div class="notes-group" id="state">
+      <div class="note-card">
+        <h3>State Polity</h3>
+        <p>BPSC / UPPSC / MPPSC focused content</p>
+        <span class="tag">State PSC</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>State History</h3>
+        <p>State-specific history and culture</p>
+        <span class="tag">State PSC</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BANKING -->
+    <div class="notes-group" id="banking">
+      <div class="note-card">
+        <h3>Quantitative Aptitude</h3>
+        <p>Short tricks, formulas & practice sets</p>
+        <span class="tag">IBPS • SBI</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>Reasoning</h3>
+        <p>Logical & Analytical Reasoning</p>
+        <span class="tag">Banking</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEACHING -->
+    <div class="notes-group" id="teaching">
+      <div class="note-card">
+        <h3>Child Development & Pedagogy</h3>
+        <p>CTET / STET focused notes</p>
+        <span class="tag">Teaching Exams</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOARDS -->
+    <div class="notes-group" id="boards">
+      <div class="note-card">
+        <h3>Class 10 Science</h3>
+        <p>NCERT aligned chapter-wise notes</p>
+        <span class="tag">CBSE / State Boards</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+
+      <div class="note-card">
+        <h3>Class 12 History</h3>
+        <p>Board exam + CUET oriented notes</p>
+        <span class="tag">Boards</span>
+        <div class="actions">
+          <a href="#" class="btn small">View</a>
+          <a href="#" class="btn outline">Download</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="batches">
+  <div class="title">
+    <h2>New Batches Starting</h2>
+    <p>Enroll now and secure your seat in upcoming batches</p>
+  </div>
+
+  <div class="batch-box">
+
+    <div class="batch-card highlight">
+      <span class="ribbon">NEW</span>
+      <h3>UPSC CSE Foundation 2026</h3>
+      <ul>
+        <li><strong>Start Date:</strong> 15 July 2025</li>
+        <li><strong>Duration:</strong> 12 Months</li>
+        <li><strong>Mode:</strong> Online Live + Recorded</li>
+        <li><strong>Includes:</strong> Notes, Test Series, Doubt Support</li>
+      </ul>
+      <div class="price">₹49,999</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="batch-card">
+      <span class="ribbon">NEW</span>
+      <h3>BPSC / State PSC Foundation</h3>
+      <ul>
+        <li><strong>Start Date:</strong> 20 July 2025</li>
+        <li><strong>Duration:</strong> 8 Months</li>
+        <li><strong>Mode:</strong> Online</li>
+        <li><strong>Includes:</strong> Notes + Practice Sets</li>
+      </ul>
+      <div class="price">₹29,999</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="batch-card">
+      <span class="ribbon">NEW</span>
+      <h3>Banking (IBPS | SBI) 2025</h3>
+      <ul>
+        <li><strong>Start Date:</strong> 10 July 2025</li>
+        <li><strong>Duration:</strong> 6 Months</li>
+        <li><strong>Mode:</strong> Online</li>
+        <li><strong>Includes:</strong> Notes + Mock Tests</li>
+      </ul>
+      <div class="price">₹14,999</div>
+      <a href="#" class="btn">Enroll Now</a>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="title">
+    <h2>OUR TEAM</h2>
+    <p>Brilliant Minds at Work</p>
+  </div>
+  <div class="team">
+    <div class="member">
+      <img src="https://cdn-diy-public.classplus.co/prod/NKVPHOTO1_1762627387410.png" alt="image">
+      <h3>Dr. N. K. Verma</h3>
+      <div class="badge">Star Tutor • 10 Years</div>
+    </div>
+    <div class="member">
+      <img src="https://cdn-diy-public.classplus.co/prod/Screenshot20251109at12_1762627418659.png" alt="image">
+      <h3>Niloo Kumari</h3>
+      <div class="badge">Star Tutor • 10 Years</div>
+    </div>
+    <div class="member">
+      <img src="https://cdn-diy-public.classplus.co/prod/Screenshot20251109at12_1762627426835.png" alt="image">
+      <h3>Cmdr. Vinay Kumar</h3>
+      <div class="badge">Star Tutor • 10 Years</div>
+    </div>
+    <div class="member">
+      <img src="https://cdn-diy-public.classplus.co/prod/Principal1_1762627484377.jpeg" alt="image">
+      <h3>Dr. Babita Kumari</h3>
+      <div class="badge">25+ Years Experience</div>
+    </div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <h2>Smart Learning. Superior Results</h2>
+  <p>Subscribe to our weekly newsletter and get recent updates.</p>
+  <input type="email" placeholder="Enter your email ID">
+  <a class="btn">Subscribe Now</a>
+</section>
+
+<section>
+  <div class="title">
+    <h2>Contact Us</h2>
+    <p>Don’t get confused, take expert advice</p>
+  </div>
+  <div class="contact">
+    <div>
+      <p>
+        2006-2ND FLOOR, GRAND PLAZA<br>
+        FRASER ROAD, NEAR DAKBUNGLOW CHAURAHA<br>
+        PATNA, BIHAR – 800001
+      </p>
+      <p>📞 +91-9117030259</p>
+      <p>📧 info@smngroup.co.in</p>
+    </div>
+    <div>
+      <input placeholder="Name">
+      <input placeholder="Phone Number">
+      <input placeholder="Email ID">
+      <textarea placeholder="Your Message"></textarea>
+      <a class="btn">Contact Now</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>2006-2ND FLOOR, GRAND PLAZA, PATNA – 800001</p>
+  <p>+91-9117030259 | info@smngroup.co.in</p>
+  <p>© 2025 All Rights Reserved</p>
+  <p>Powered by Classplus</p>
+</footer>
+
+</body>
+</html>
+
+
